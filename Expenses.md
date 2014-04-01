@@ -761,3 +761,60 @@ I, [2014-04-01T22:23:53.873634 #99449]  INFO -- : {
   }
 ]
 ```
+
+
+```ruby
+2.0.0-p247 :025 > expense.workspace_id = 10
+10
+2.0.0-p247 :026 > expense.save
+I, [2014-04-01T22:24:47.646611 #99449]  INFO -- : [Maven] Started PUT /expenses/21336035 with {"expense"=>{"date"=>"2015-01-01", "category"=>"Travel", "amount_in_cents"=>1, "notes"=>nil, "currency"=>"USD", "user_id"=>"4576975"}}
+I, [2014-04-01T22:24:49.477727 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:24:49.478161 #99449]  INFO -- : {
+  "errors" => [
+    [0] {
+      "message" => "Unknown params: currency. Please see our documentation at http://developer.mavenlink.com",
+         "type" => "syntax"
+    }
+  ]
+}
+I, [2014-04-01T22:24:49.478193 #99449]  INFO -- : [Maven] REQUEST FAILED:
+I, [2014-04-01T22:24:49.478546 #99449]  INFO -- : [
+  [0] {
+    "message" => "Unknown params: currency. Please see our documentation at http://developer.mavenlink.com",
+       "type" => "syntax"
+  }
+]
+Mavenlink::InvalidRequestError: {"errors"=>[{"type"=>"syntax", "message"=>"Unknown params: currency. Please see our documentation at http://developer.mavenlink.com"}]}
+	from /Users/szinin/git/mavenlink/lib/mavenlink/client.rb:95:in `block in perform_request'
+	from /Users/szinin/git/mavenlink/lib/mavenlink/client.rb:84:in `tap'
+	from /Users/szinin/git/mavenlink/lib/mavenlink/client.rb:84:in `perform_request'
+	from /Users/szinin/git/mavenlink/lib/mavenlink/client.rb:52:in `put'
+	from /Users/szinin/git/mavenlink/lib/mavenlink/request.rb:120:in `block in update'
+	from /Users/szinin/git/mavenlink/lib/mavenlink/request.rb:131:in `perform'
+	from /Users/szinin/git/mavenlink/lib/mavenlink/request.rb:120:in `update'
+	from /Users/szinin/git/mavenlink/lib/mavenlink/model.rb:177:in `update'
+	from /Users/szinin/git/mavenlink/lib/mavenlink/model.rb:132:in `save'
+	from (irb):26
+	from /Users/szinin/git/mavenlink/Rakefile:27:in `block in <top (required)>'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/task.rb:240:in `call'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/task.rb:240:in `block in execute'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/task.rb:235:in `each'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/task.rb:235:in `execute'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/task.rb:179:in `block in invoke_with_call_chain'
+	from /Users/szinin/.rvm/rubies/ruby-2.0.0-p247/lib/ruby/2.0.0/monitor.rb:211:in `mon_synchronize'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/task.rb:172:in `invoke_with_call_chain'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/task.rb:165:in `invoke'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/application.rb:150:in `invoke_task'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/application.rb:106:in `block (2 levels) in top_level'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/application.rb:106:in `each'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/application.rb:106:in `block in top_level'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/application.rb:115:in `run_with_threads'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/application.rb:100:in `top_level'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/application.rb:78:in `block in run'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/application.rb:176:in `standard_exception_handling'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/lib/rake/application.rb:75:in `run'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/gems/rake-10.2.2/bin/rake:33:in `<top (required)>'
+	from /Users/szinin/.rvm/gems/ruby-2.0.0-p247@mavenlink/bin/rake:23:in `load'
+	from /User
+2.0.0-p247 :028 >
+```
