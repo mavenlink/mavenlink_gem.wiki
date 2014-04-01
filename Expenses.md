@@ -651,3 +651,113 @@ I, [2014-04-01T22:15:16.906461 #99449]  INFO -- : {
   }
 ]
 ```
+
+
+```ruby
+2.0.0-p247 :021 >   Mavenlink::Expense.scoped.filter(workspace_id: 1).all
+I, [2014-04-01T22:23:14.300525 #99449]  INFO -- : [Maven] Started GET /expenses with {"workspace_id"=>1}
+I, [2014-04-01T22:23:16.076924 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:23:16.077389 #99449]  INFO -- : {
+     "count" => 0,
+  "expenses" => {},
+   "results" => []
+}
+[]
+2.0.0-p247 :022 > Mavenlink::Expense.scoped.filter(workspace_id: 4906855).all
+I, [2014-04-01T22:23:28.160908 #99449]  INFO -- : [Maven] Started GET /expenses with {"workspace_id"=>4906855}
+I, [2014-04-01T22:23:29.438243 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:23:29.438844 #99449]  INFO -- : {
+     "count" => 0,
+  "expenses" => {},
+   "results" => []
+}
+[]
+2.0.0-p247 :023 > Mavenlink::Expense.scoped.filter(workspace_id: 4894095).all
+I, [2014-04-01T22:23:52.183847 #99449]  INFO -- : [Maven] Started GET /expenses with {"workspace_id"=>4894095}
+I, [2014-04-01T22:23:53.871662 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:23:53.873634 #99449]  INFO -- : {
+     "count" => 2,
+  "expenses" => {
+    "21316325" => {
+         "amount_in_cents" => 123,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T00:40:33-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2013-02-19",
+                      "id" => "21316325",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T00:40:33-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    },
+    "21336035" => {
+         "amount_in_cents" => 1,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T07:13:16-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2015-01-01",
+                      "id" => "21336035",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T07:13:16-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    }
+  },
+   "results" => [
+    [0] {
+       "id" => "21336035",
+      "key" => "expenses"
+    },
+    [1] {
+       "id" => "21316325",
+      "key" => "expenses"
+    }
+  ]
+}
+[
+  [0] {
+       "amount_in_cents" => 1,
+              "category" => "Travel",
+            "created_at" => "2014-04-01T07:13:16-07:00",
+              "currency" => "USD",
+    "currency_base_unit" => 100,
+       "currency_symbol" => "$",
+                  "date" => "2015-01-01",
+                    "id" => "21336035",
+           "is_billable" => false,
+           "is_invoiced" => false,
+                 "notes" => nil,
+            "updated_at" => "2014-04-01T07:13:16-07:00",
+         "user_can_edit" => true,
+               "user_id" => "4576975",
+          "workspace_id" => "4894095"
+  },
+  [1] {
+       "amount_in_cents" => 123,
+              "category" => "Travel",
+            "created_at" => "2014-04-01T00:40:33-07:00",
+              "currency" => "USD",
+    "currency_base_unit" => 100,
+       "currency_symbol" => "$",
+                  "date" => "2013-02-19",
+                    "id" => "21316325",
+           "is_billable" => false,
+           "is_invoiced" => false,
+                 "notes" => nil,
+            "updated_at" => "2014-04-01T00:40:33-07:00",
+         "user_can_edit" => true,
+               "user_id" => "4576975",
+          "workspace_id" => "4894095"
+  }
+]
+```
