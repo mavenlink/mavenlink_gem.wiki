@@ -1,0 +1,653 @@
+```ruby
+2.0.0-p247 :001 > Mavenlink::Expense.scoped.all
+I, [2014-04-01T22:11:00.168979 #99449]  INFO -- : [Maven] Started GET /expenses with {}
+I, [2014-04-01T22:11:02.168850 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:11:02.169909 #99449]  INFO -- : {
+     "count" => 1,
+  "expenses" => {
+    "21316325" => {
+         "amount_in_cents" => 123,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T00:40:33-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2013-02-19",
+                      "id" => "21316325",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T00:40:33-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    }
+  },
+   "results" => [
+    [0] {
+       "id" => "21316325",
+      "key" => "expenses"
+    }
+  ]
+}
+[
+  [0] {
+       "amount_in_cents" => 123,
+              "category" => "Travel",
+            "created_at" => "2014-04-01T00:40:33-07:00",
+              "currency" => "USD",
+    "currency_base_unit" => 100,
+       "currency_symbol" => "$",
+                  "date" => "2013-02-19",
+                    "id" => "21316325",
+           "is_billable" => false,
+           "is_invoiced" => false,
+                 "notes" => nil,
+            "updated_at" => "2014-04-01T00:40:33-07:00",
+         "user_can_edit" => true,
+               "user_id" => "4576975",
+          "workspace_id" => "4894095"
+  }
+]
+2.0.0-p247 :002 > Mavenlink::Expense.find 21316325
+I, [2014-04-01T22:11:29.592133 #99449]  INFO -- : [Maven] Started GET /expenses with {"only"=>"21316325"}
+I, [2014-04-01T22:11:30.881454 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:11:30.882445 #99449]  INFO -- : {
+     "count" => 1,
+  "expenses" => {
+    "21316325" => {
+         "amount_in_cents" => 123,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T00:40:33-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2013-02-19",
+                      "id" => "21316325",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T00:40:33-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    }
+  },
+   "results" => [
+    [0] {
+       "id" => "21316325",
+      "key" => "expenses"
+    }
+  ]
+}
+{
+     "amount_in_cents" => 123,
+            "category" => "Travel",
+          "created_at" => "2014-04-01T00:40:33-07:00",
+            "currency" => "USD",
+  "currency_base_unit" => 100,
+     "currency_symbol" => "$",
+                "date" => "2013-02-19",
+                  "id" => "21316325",
+         "is_billable" => false,
+         "is_invoiced" => false,
+               "notes" => nil,
+          "updated_at" => "2014-04-01T00:40:33-07:00",
+       "user_can_edit" => true,
+             "user_id" => "4576975",
+        "workspace_id" => "4894095"
+}
+2.0.0-p247 :003 > expense = _
+{
+     "amount_in_cents" => 123,
+            "category" => "Travel",
+          "created_at" => "2014-04-01T00:40:33-07:00",
+            "currency" => "USD",
+  "currency_base_unit" => 100,
+     "currency_symbol" => "$",
+                "date" => "2013-02-19",
+                  "id" => "21316325",
+         "is_billable" => false,
+         "is_invoiced" => false,
+               "notes" => nil,
+          "updated_at" => "2014-04-01T00:40:33-07:00",
+       "user_can_edit" => true,
+             "user_id" => "4576975",
+        "workspace_id" => "4894095"
+}
+2.0.0-p247 :004 > expense.class
+Mavenlink::Expense < Mavenlink::Model
+2.0.0-p247 :005 > Mavenlink::Expense.create(workspace_id: 4894095, date: '2015-01-01', category: 'Travel', amount_in_cents: 1)
+I, [2014-04-01T22:13:14.861962 #99449]  INFO -- : [Maven] Started POST /expenses with {"expense"=>{"workspace_id"=>4894095, "date"=>"2015-01-01", "category"=>"Travel", "amount_in_cents"=>1}}
+I, [2014-04-01T22:13:17.029335 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:13:17.030505 #99449]  INFO -- : {
+     "count" => 1,
+  "expenses" => {
+    "21336035" => {
+         "amount_in_cents" => 1,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T07:13:16-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2015-01-01",
+                      "id" => "21336035",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T07:13:16-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    }
+  },
+   "results" => [
+    [0] {
+       "id" => "21336035",
+      "key" => "expenses"
+    }
+  ]
+}
+{
+     "amount_in_cents" => 1,
+            "category" => "Travel",
+          "created_at" => "2014-04-01T07:13:16-07:00",
+            "currency" => "USD",
+  "currency_base_unit" => 100,
+     "currency_symbol" => "$",
+                "date" => "2015-01-01",
+                  "id" => "21336035",
+         "is_billable" => false,
+         "is_invoiced" => false,
+               "notes" => nil,
+          "updated_at" => "2014-04-01T07:13:16-07:00",
+       "user_can_edit" => true,
+             "user_id" => "4576975",
+        "workspace_id" => "4894095"
+}
+2.0.0-p247 :006 > expense = _
+{
+     "amount_in_cents" => 1,
+            "category" => "Travel",
+          "created_at" => "2014-04-01T07:13:16-07:00",
+            "currency" => "USD",
+  "currency_base_unit" => 100,
+     "currency_symbol" => "$",
+                "date" => "2015-01-01",
+                  "id" => "21336035",
+         "is_billable" => false,
+         "is_invoiced" => false,
+               "notes" => nil,
+          "updated_at" => "2014-04-01T07:13:16-07:00",
+       "user_can_edit" => true,
+             "user_id" => "4576975",
+        "workspace_id" => "4894095"
+}
+2.0.0-p247 :007 > Mavenlink::Expense.scoped.all
+I, [2014-04-01T22:13:32.324708 #99449]  INFO -- : [Maven] Started GET /expenses with {}
+I, [2014-04-01T22:13:33.638779 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:13:33.640329 #99449]  INFO -- : {
+     "count" => 2,
+  "expenses" => {
+    "21316325" => {
+         "amount_in_cents" => 123,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T00:40:33-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2013-02-19",
+                      "id" => "21316325",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T00:40:33-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    },
+    "21336035" => {
+         "amount_in_cents" => 1,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T07:13:16-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2015-01-01",
+                      "id" => "21336035",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T07:13:16-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    }
+  },
+   "results" => [
+    [0] {
+       "id" => "21336035",
+      "key" => "expenses"
+    },
+    [1] {
+       "id" => "21316325",
+      "key" => "expenses"
+    }
+  ]
+}
+[
+  [0] {
+       "amount_in_cents" => 1,
+              "category" => "Travel",
+            "created_at" => "2014-04-01T07:13:16-07:00",
+              "currency" => "USD",
+    "currency_base_unit" => 100,
+       "currency_symbol" => "$",
+                  "date" => "2015-01-01",
+                    "id" => "21336035",
+           "is_billable" => false,
+           "is_invoiced" => false,
+                 "notes" => nil,
+            "updated_at" => "2014-04-01T07:13:16-07:00",
+         "user_can_edit" => true,
+               "user_id" => "4576975",
+          "workspace_id" => "4894095"
+  },
+  [1] {
+       "amount_in_cents" => 123,
+              "category" => "Travel",
+            "created_at" => "2014-04-01T00:40:33-07:00",
+              "currency" => "USD",
+    "currency_base_unit" => 100,
+       "currency_symbol" => "$",
+                  "date" => "2013-02-19",
+                    "id" => "21316325",
+           "is_billable" => false,
+           "is_invoiced" => false,
+                 "notes" => nil,
+            "updated_at" => "2014-04-01T00:40:33-07:00",
+         "user_can_edit" => true,
+               "user_id" => "4576975",
+          "workspace_id" => "4894095"
+  }
+]
+2.0.0-p247 :008 > Mavenlink::Expense.scoped.order(:date).all
+I, [2014-04-01T22:13:46.388491 #99449]  INFO -- : [Maven] Started GET /expenses with {"order"=>"date"}
+I, [2014-04-01T22:13:55.294293 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:13:55.295617 #99449]  INFO -- : {
+     "count" => 2,
+  "expenses" => {
+    "21316325" => {
+         "amount_in_cents" => 123,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T00:40:33-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2013-02-19",
+                      "id" => "21316325",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T00:40:33-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    },
+    "21336035" => {
+         "amount_in_cents" => 1,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T07:13:16-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2015-01-01",
+                      "id" => "21336035",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T07:13:16-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    }
+  },
+   "results" => [
+    [0] {
+       "id" => "21316325",
+      "key" => "expenses"
+    },
+    [1] {
+       "id" => "21336035",
+      "key" => "expenses"
+    }
+  ]
+}
+[
+  [0] {
+       "amount_in_cents" => 123,
+              "category" => "Travel",
+            "created_at" => "2014-04-01T00:40:33-07:00",
+              "currency" => "USD",
+    "currency_base_unit" => 100,
+       "currency_symbol" => "$",
+                  "date" => "2013-02-19",
+                    "id" => "21316325",
+           "is_billable" => false,
+           "is_invoiced" => false,
+                 "notes" => nil,
+            "updated_at" => "2014-04-01T00:40:33-07:00",
+         "user_can_edit" => true,
+               "user_id" => "4576975",
+          "workspace_id" => "4894095"
+  },
+  [1] {
+       "amount_in_cents" => 1,
+              "category" => "Travel",
+            "created_at" => "2014-04-01T07:13:16-07:00",
+              "currency" => "USD",
+    "currency_base_unit" => 100,
+       "currency_symbol" => "$",
+                  "date" => "2015-01-01",
+                    "id" => "21336035",
+           "is_billable" => false,
+           "is_invoiced" => false,
+                 "notes" => nil,
+            "updated_at" => "2014-04-01T07:13:16-07:00",
+         "user_can_edit" => true,
+               "user_id" => "4576975",
+          "workspace_id" => "4894095"
+  }
+]
+2.0.0-p247 :009 > Mavenlink::Expense.scoped.order(:date, :desc).all
+I, [2014-04-01T22:14:07.274213 #99449]  INFO -- : [Maven] Started GET /expenses with {"order"=>"date:desc"}
+I, [2014-04-01T22:14:08.486866 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:14:08.488281 #99449]  INFO -- : {
+     "count" => 2,
+  "expenses" => {
+    "21316325" => {
+         "amount_in_cents" => 123,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T00:40:33-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2013-02-19",
+                      "id" => "21316325",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T00:40:33-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    },
+    "21336035" => {
+         "amount_in_cents" => 1,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T07:13:16-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2015-01-01",
+                      "id" => "21336035",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T07:13:16-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    }
+  },
+   "results" => [
+    [0] {
+       "id" => "21336035",
+      "key" => "expenses"
+    },
+    [1] {
+       "id" => "21316325",
+      "key" => "expenses"
+    }
+  ]
+}
+[
+  [0] {
+       "amount_in_cents" => 1,
+              "category" => "Travel",
+            "created_at" => "2014-04-01T07:13:16-07:00",
+              "currency" => "USD",
+    "currency_base_unit" => 100,
+       "currency_symbol" => "$",
+                  "date" => "2015-01-01",
+                    "id" => "21336035",
+           "is_billable" => false,
+           "is_invoiced" => false,
+                 "notes" => nil,
+            "updated_at" => "2014-04-01T07:13:16-07:00",
+         "user_can_edit" => true,
+               "user_id" => "4576975",
+          "workspace_id" => "4894095"
+  },
+  [1] {
+       "amount_in_cents" => 123,
+              "category" => "Travel",
+            "created_at" => "2014-04-01T00:40:33-07:00",
+              "currency" => "USD",
+    "currency_base_unit" => 100,
+       "currency_symbol" => "$",
+                  "date" => "2013-02-19",
+                    "id" => "21316325",
+           "is_billable" => false,
+           "is_invoiced" => false,
+                 "notes" => nil,
+            "updated_at" => "2014-04-01T00:40:33-07:00",
+         "user_can_edit" => true,
+               "user_id" => "4576975",
+          "workspace_id" => "4894095"
+  }
+]
+```
+
+```ruby
+2.0.0-p247 :017 > Mavenlink::Expense.create(workspace_id: 4906855, date: '2015-01-01', category: 'Travel', amount_in_cents: 2)
+I, [2014-04-01T22:19:05.191559 #99449]  INFO -- : [Maven] Started POST /expenses with {"expense"=>{"workspace_id"=>4906855, "date"=>"2015-01-01", "category"=>"Travel", "amount_in_cents"=>2}}
+I, [2014-04-01T22:19:07.151547 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:19:07.152044 #99449]  INFO -- : {
+  "errors" => [
+    [0] {
+        "field" => "base",
+      "message" => "Time and Expenses require a budgeted workspace",
+         "type" => "validation"
+    }
+  ]
+}
+I, [2014-04-01T22:19:07.152091 #99449]  INFO -- : [Maven] REQUEST FAILED:
+I, [2014-04-01T22:19:07.152419 #99449]  INFO -- : [
+  [0] {
+      "field" => "base",
+    "message" => "Time and Expenses require a budgeted workspace",
+       "type" => "validation"
+  }
+]
+Mavenlink::InvalidRequestError: {"errors"=>[{"type"=>"validation", "field"=>"base", "message"=>"Time and Expenses require a budgeted workspace"}]}
+```
+
+```ruby
+2.0.0-p247 :010 > Mavenlink::Expense.scoped.filter(from_archived_workspaces: true).all
+I, [2014-04-01T22:14:58.019563 #99449]  INFO -- : [Maven] Started GET /expenses with {"from_archived_workspaces"=>true}
+I, [2014-04-01T22:15:06.944734 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:15:06.946114 #99449]  INFO -- : {
+     "count" => 2,
+  "expenses" => {
+    "21316325" => {
+         "amount_in_cents" => 123,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T00:40:33-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2013-02-19",
+                      "id" => "21316325",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T00:40:33-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    },
+    "21336035" => {
+         "amount_in_cents" => 1,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T07:13:16-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2015-01-01",
+                      "id" => "21336035",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T07:13:16-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    }
+  },
+   "results" => [
+    [0] {
+       "id" => "21336035",
+      "key" => "expenses"
+    },
+    [1] {
+       "id" => "21316325",
+      "key" => "expenses"
+    }
+  ]
+}
+[
+  [0] {
+       "amount_in_cents" => 1,
+              "category" => "Travel",
+            "created_at" => "2014-04-01T07:13:16-07:00",
+              "currency" => "USD",
+    "currency_base_unit" => 100,
+       "currency_symbol" => "$",
+                  "date" => "2015-01-01",
+                    "id" => "21336035",
+           "is_billable" => false,
+           "is_invoiced" => false,
+                 "notes" => nil,
+            "updated_at" => "2014-04-01T07:13:16-07:00",
+         "user_can_edit" => true,
+               "user_id" => "4576975",
+          "workspace_id" => "4894095"
+  },
+  [1] {
+       "amount_in_cents" => 123,
+              "category" => "Travel",
+            "created_at" => "2014-04-01T00:40:33-07:00",
+              "currency" => "USD",
+    "currency_base_unit" => 100,
+       "currency_symbol" => "$",
+                  "date" => "2013-02-19",
+                    "id" => "21316325",
+           "is_billable" => false,
+           "is_invoiced" => false,
+                 "notes" => nil,
+            "updated_at" => "2014-04-01T00:40:33-07:00",
+         "user_can_edit" => true,
+               "user_id" => "4576975",
+          "workspace_id" => "4894095"
+  }
+]
+2.0.0-p247 :011 > Mavenlink::Expense.scoped.filter(from_archived_workspaces: false).all
+I, [2014-04-01T22:15:15.709791 #99449]  INFO -- : [Maven] Started GET /expenses with {"from_archived_workspaces"=>false}
+I, [2014-04-01T22:15:16.904365 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:15:16.906461 #99449]  INFO -- : {
+     "count" => 2,
+  "expenses" => {
+    "21316325" => {
+         "amount_in_cents" => 123,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T00:40:33-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2013-02-19",
+                      "id" => "21316325",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T00:40:33-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    },
+    "21336035" => {
+         "amount_in_cents" => 1,
+                "category" => "Travel",
+              "created_at" => "2014-04-01T07:13:16-07:00",
+                "currency" => "USD",
+      "currency_base_unit" => 100,
+         "currency_symbol" => "$",
+                    "date" => "2015-01-01",
+                      "id" => "21336035",
+             "is_billable" => false,
+             "is_invoiced" => false,
+                   "notes" => nil,
+              "updated_at" => "2014-04-01T07:13:16-07:00",
+           "user_can_edit" => true,
+                 "user_id" => "4576975",
+            "workspace_id" => "4894095"
+    }
+  },
+   "results" => [
+    [0] {
+       "id" => "21336035",
+      "key" => "expenses"
+    },
+    [1] {
+       "id" => "21316325",
+      "key" => "expenses"
+    }
+  ]
+}
+[
+  [0] {
+       "amount_in_cents" => 1,
+              "category" => "Travel",
+            "created_at" => "2014-04-01T07:13:16-07:00",
+              "currency" => "USD",
+    "currency_base_unit" => 100,
+       "currency_symbol" => "$",
+                  "date" => "2015-01-01",
+                    "id" => "21336035",
+           "is_billable" => false,
+           "is_invoiced" => false,
+                 "notes" => nil,
+            "updated_at" => "2014-04-01T07:13:16-07:00",
+         "user_can_edit" => true,
+               "user_id" => "4576975",
+          "workspace_id" => "4894095"
+  },
+  [1] {
+       "amount_in_cents" => 123,
+              "category" => "Travel",
+            "created_at" => "2014-04-01T00:40:33-07:00",
+              "currency" => "USD",
+    "currency_base_unit" => 100,
+       "currency_symbol" => "$",
+                  "date" => "2013-02-19",
+                    "id" => "21316325",
+           "is_billable" => false,
+           "is_invoiced" => false,
+                 "notes" => nil,
+            "updated_at" => "2014-04-01T00:40:33-07:00",
+         "user_can_edit" => true,
+               "user_id" => "4576975",
+          "workspace_id" => "4894095"
+  }
+]
+```
