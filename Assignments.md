@@ -1,5 +1,3 @@
-# Assignments
-
 ```ruby
 ~ ❯❯❯ cd git/mavenlink
 ~/g/mavenlink git:master ❯❯❯ bundle exec foreman run rake console
