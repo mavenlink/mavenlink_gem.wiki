@@ -818,3 +818,27 @@ Mavenlink::InvalidRequestError: {"errors"=>[{"type"=>"syntax", "message"=>"Unkno
 	from /User
 2.0.0-p247 :028 >
 ```
+
+```ruby
+2.0.0-p247 :031 > expense.destroy
+I, [2014-04-01T22:29:24.192581 #99449]  INFO -- : [Maven] Started DELETE /expenses/21336035 with {}
+I, [2014-04-01T22:29:25.986623 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:29:25.986997 #99449]  INFO -- : nil
+nil
+2.0.0-p247 :032 > expense.reload
+I, [2014-04-01T22:29:31.000593 #99449]  INFO -- : [Maven] Started GET /expenses with {"only"=>"21336035"}
+I, [2014-04-01T22:29:32.387992 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:29:32.388450 #99449]  INFO -- : {
+     "count" => 0,
+  "expenses" => {},
+   "results" => []
+}
+I, [2014-04-01T22:29:32.388645 #99449]  INFO -- : [Maven] Started GET /expenses with {"only"=>"21336035"}
+I, [2014-04-01T22:29:33.721392 #99449]  INFO -- : [Maven] Received response:
+I, [2014-04-01T22:29:33.721874 #99449]  INFO -- : {
+     "count" => 0,
+  "expenses" => {},
+   "results" => []
+}
+Mavenlink::RecordNotFoundError: #<Mavenlink::Request []>
+```
