@@ -1,1 +1,1 @@
-Welcome to the mavenlink wiki! .
+Welcome to the mavenlink wiki!
